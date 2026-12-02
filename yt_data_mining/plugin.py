@@ -19,14 +19,14 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-class YTDataMiningPlugin:
+class YTInsightsPlugin:
     plugin_id = "data_mining"
-    plugin_name = "YT Data Mining"
+    plugin_name = "YT Insights"
     plugin_version = __version__
     plugin_api_version = 2
-    required_host_features = {"library_history_snapshot_v1", "browser_pages_v1", "plugin_json_mutations_v1"}
+    required_host_features = {"library_history_snapshot_v1", "browser_pages_v1", "browser_page_paths_v1", "plugin_json_mutations_v1"}
     capabilities = {"insights", "worker_processes"}
-    browser_page = {"label": "Insights"}
+    browser_page = {"label": "Insights", "path": "/insights"}
     browser_assets = ({"path": "browser.js", "type": "script"}, {"path": "browser.css", "type": "style"})
 
     def start(self, context: Any) -> None:
@@ -186,5 +186,5 @@ class YTDataMiningPlugin:
         pass
 
 
-def create_plugin() -> YTDataMiningPlugin:
-    return YTDataMiningPlugin()
+def create_plugin() -> YTInsightsPlugin:
+    return YTInsightsPlugin()

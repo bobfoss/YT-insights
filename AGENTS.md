@@ -1,4 +1,4 @@
-# YT Data Mining development
+# YT Insights (YTI) development
 
 Read this file and README.md before changes. Prefer Python.
 

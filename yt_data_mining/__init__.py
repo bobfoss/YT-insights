@@ -1,3 +1,3 @@
-"""Optional personal watch-history analysis."""
+"""YT Insights (YTI): optional personal watch-history analysis."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

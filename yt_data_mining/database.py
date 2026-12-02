@@ -27,7 +27,7 @@ def initialize(path: Path) -> None:
     with connection(path) as conn:
         version = conn.execute("PRAGMA user_version").fetchone()[0]
         if version > SCHEMA_VERSION:
-            raise ValueError("This cache requires a newer YTDM version")
+            raise ValueError("This cache requires a newer YTI version")
         if version == 0:
             conn.executescript("""BEGIN;
                 CREATE TABLE IF NOT EXISTS cache_meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);

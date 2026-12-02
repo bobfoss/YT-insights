@@ -1,4 +1,4 @@
-# YT Data Mining (YTDM)
+# YT Insights (YTI)
 
 An optional Python plugin for YT Library. Insights combines a watch-activity
 calendar, estimated content time, channel shares, observed completion, first-watch
@@ -42,11 +42,15 @@ Install this package into the host's Python environment:
 
 Configure `plugins.data_mining` in `yt_library.config.json` with `enabled: true`
 and a plugin-owned `config` path, then restart via the host's
-`scripts\service.ps1`. The page appears as Meta → Insights at `/data_mining`.
+`scripts\service.ps1`. The page appears as Meta → Insights at `/insights`.
+The former `/data_mining` page URL is removed. The legacy
+`data_mining` plugin ID, `yt-data-mining` distribution, `yt_data_mining` package,
+and storage names remain stable to preserve configuration, preferences, caches,
+and queued work through the rename from YT Data Mining.
 Runtime preferences are namespaced in the host configuration. Runtime JSON and
 SQLite files are local-only and ignored by Git.
 
-Required host features: `library_history_snapshot_v1`, `browser_pages_v1`, and
+Required host features: `library_history_snapshot_v1`, `browser_pages_v1`, `browser_page_paths_v1`, and
 `plugin_json_mutations_v1`. Host Python/browser API version: 2.
 
 ## Verification

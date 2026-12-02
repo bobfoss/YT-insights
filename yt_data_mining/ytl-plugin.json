@@ -3,6 +3,6 @@
   "id": "data_mining",
   "plugin_api_version": 2,
   "browser_api_version": 2,
-  "required_host_features": ["library_history_snapshot_v1", "browser_pages_v1", "plugin_json_mutations_v1"],
+  "required_host_features": ["library_history_snapshot_v1", "browser_pages_v1", "browser_page_paths_v1", "plugin_json_mutations_v1"],
   "config_template": {"database": "yt_data_mining.sqlite3", "refresh_interval_seconds": 300}
 }

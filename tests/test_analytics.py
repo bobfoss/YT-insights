@@ -6,7 +6,7 @@ import unittest
 
 from yt_data_mining.analytics import analyze, duration_seconds, first_watch_facts, normalized_event, period_bounds, summarize
 from yt_data_mining import database
-from yt_data_mining.plugin import YTDataMiningPlugin
+from yt_data_mining.plugin import YTInsightsPlugin
 
 
 def event(identity, *, duration="10:00", progress=100, channel="A", video=None, day="2026-11-01", at=None, **extra):
@@ -101,7 +101,7 @@ class CacheTests(unittest.TestCase):
                                    "watch_date": "2026-11-01"}], "complete": True, "errors": [], "timezone": "UTC", "revision": "one", "as_of": "2026-11-02T00:00:00Z"}
         context = SimpleNamespace(plugin_config={}, resolve_path=lambda value: self.root/"config.json",
                                   library_history_snapshot=lambda **kwargs: self.snapshot)
-        self.plugin = YTDataMiningPlugin()
+        self.plugin = YTInsightsPlugin()
         self.plugin.start(context)
 
     def test_complete_refresh_replaces_progress_partial_failure_preserves_cache(self):

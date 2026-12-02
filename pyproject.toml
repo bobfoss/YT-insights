@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yt-data-mining"
-version = "0.1.0"
-description = "Personal watch-history insights for YT Library"
+version = "0.1.1"
+description = "YT Insights (YTI): personal watch-history insights for YT Library"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]

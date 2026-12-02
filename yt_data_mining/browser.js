@@ -222,7 +222,7 @@
       const info=document.createElement('p');info.textContent=`${time(row.estimated_seconds)} estimated · ${row.estimable}/${row.watches} with time evidence · ${row.repeat_videos}/${row.distinct_videos} videos with repeat visits.`;
       const delay=document.createElement('p');delay.textContent=`First-watch delay: ${row.delay_hours===null?'unknown':row.delay_hours.toFixed(1)+'h median'} · ${row.delay_sample}/${row.release_sample} observed recent releases timed (provisional).`;
       const freshness=document.createElement('p');freshness.className='ytdm-muted';freshness.textContent=prepared.warning||`Analyzed ${host.ui.formatTime(prepared.as_of)}`;
-      const link=document.createElement('a');link.href='/data_mining?'+new URLSearchParams({channel:entity.id,period:'month',scope:'video'});link.textContent='Open channel insights';
+      const link=document.createElement('a');link.href=host.status.browserPage.path+'?'+new URLSearchParams({channel:entity.id,period:'month',scope:'video'});link.textContent='Open channel insights';
       popover.append(info,delay,freshness,link);wrapper.append(trigger,popover);
       trigger.addEventListener('click',()=>{
         const rect=trigger.getBoundingClientRect();popover.style.left=`${Math.max(12,Math.min(rect.left,window.innerWidth-352))}px`;popover.style.top=`${Math.min(rect.bottom+6,window.innerHeight-180)}px`;
