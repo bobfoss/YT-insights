@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yt-data-mining"
+version = "0.1.0"
+description = "Personal watch-history insights for YT Library"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[project.entry-points."yt_library.plugins"]
+data_mining = "yt_data_mining.plugin:create_plugin"
+
+[tool.setuptools.packages.find]
+include = ["yt_data_mining*"]
+
+[tool.setuptools.package-data]
+yt_data_mining = ["browser.js", "browser.css", "ytl-plugin.json"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]
