@@ -22,3 +22,6 @@ yt_data_mining = ["browser.js", "browser.css", "ytl-plugin.json"]
 
 [tool.ruff.lint]
 select = ["E9", "F"]
+
+[tool.ytl]
+name = "YT Insights"
